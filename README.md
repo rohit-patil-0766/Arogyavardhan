@@ -1,29 +1,44 @@
-# Welcome to your Lovable project
+# Arogyavardhan – Health & Wellness Website
 
-This project was built with [Lovable](https://lovable.dev).
+## 📌 About the Project
 
-## Build with Lovable
+Arogyavardhan is a health and wellness website developed during my web development internship. The website represents wellness coach Harsh Limaye and provides visitors with information about his wellness services and guidance.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+The project focuses on creating a professional, responsive, and user-friendly online presence for a health and wellness brand.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## 🚀 Features
 
-## Development
+- Professional and responsive website design
+- Wellness coach introduction and profile
+- Health and wellness service information
+- Appointment booking interface
+- WhatsApp contact option
+- Responsive layout for desktop, tablet, and mobile devices
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## 🛠️ Technologies Used
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
-
-## Built with
-
-- TanStack Start
+- React.js
 - TypeScript
-- React
 - Tailwind CSS
+- Vite
+- Radix UI
+
+## 📸 Project Screenshots
+
+Screenshots of the website will be added here.
+
+## 💼 Internship Experience
+
+This project was developed as part of my web development internship, where I gained practical experience working on a real-world website project.
+
+## 👨‍💻 Developer
+
+**Rohit Patil**
+
+Computer Engineering Student
+
+GitHub: https://github.com/rohit-patil-0766
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
