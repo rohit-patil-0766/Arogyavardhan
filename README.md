@@ -39,6 +39,18 @@ Computer Engineering Student
 
 GitHub: https://github.com/rohit-patil-0766
 
+## 👨‍💻 My Contribution
+
+During my internship, I contributed to the frontend development of the Arogyavardhan website.
+
+My contributions included:
+
+- **React.js:** Worked on building and developing reusable UI components and frontend functionality.
+- **Tailwind CSS:** Contributed to website styling, layouts, responsiveness, and overall UI design.
+- **Vite:** Gained basic hands-on experience using Vite for the development environment and project setup.
+
+I primarily focused on frontend development and improving the website's user interface.
+
 ---
 
 ⭐ If you find this project interesting, feel free to explore the repository!
