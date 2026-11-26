@@ -1,0 +1,13 @@
+- [x] Shorten the opening hook to "Still tired? Still stuck? Let's change that." with the payoff line in the brand orange.
+- [x] Restructure the existing page into the requested single-page free-call funnel.
+- [x] Add noindex, plain booking anchors, and mobile booking controls.
+- [x] Activate WhatsApp booking using the supplied number with India's country code.
+- [ ] Replace proof and portrait placeholders — blocked by missing verified statistics, client stories, and mentor photo.
+- [x] Apply supplied logo, matching favicon, and requested colour palette without restructuring the page.
+- [x] Add one introduction-video placeholder and update the closing invitation (retaining previously requested Harshwardhan name).
+- [ ] Activate introduction-video playback — blocked by missing actual brand video file or URL.
+- [x] Replace free-call booking with an immediate on-site calendar, real owner availability, validated booking and duplicate-slot protection.
+- [x] Add a private owner availability and appointments page with profile details.
+- [ ] Activate real owner availability — blocked until the owner creates an account at /auth and identifies it for owner access approval, then saves working hours at /booking-owner.
+- [x] Verify booking flow and simultaneous-booking rejection; keep all unrelated page content and WhatsApp unchanged.
+- [x] Verify updated page and booking entry points on desktop and mobile; no saved appointment claimed without a configured service.

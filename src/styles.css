@@ -1,0 +1,132 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-brown-deep: var(--brown-deep);
+  --color-brown-burnt: var(--brown-burnt);
+  --color-highlight: var(--highlight);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.200546 0.004225 84.5903);
+  --foreground: oklch(0.973297 0.006963 88.6423);
+  --card: oklch(0.251777 0.018863 59.6543);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.578217 0.104620 145.1667);
+  --primary-foreground: var(--foreground);
+  --secondary: var(--card);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--card);
+  --muted-foreground: oklch(0.807535 0.015936 77.0504);
+  --accent: oklch(0.765154 0.142184 71.7981);
+  --accent-foreground: var(--background);
+  --highlight: var(--accent);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.340681 0.020850 64.0346);
+  --input: var(--border);
+  --ring: var(--primary);
+  --brown-deep: var(--secondary);
+  --brown-burnt: var(--card);
+  --gradient-brown: linear-gradient(180deg, var(--brown-deep), var(--background));
+  --shadow-glow: 0 6px 20px -10px color-mix(in oklab, var(--primary) 25%, transparent);
+  --font-display: "Archivo Black", sans-serif;
+  --font-body: "Hind", sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+  html { scroll-behavior: smooth; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0; }
+  a[aria-disabled="true"] { cursor: not-allowed; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+}
+
+@utility bg-brown-gradient { background-image: var(--gradient-brown); }
+@utility shadow-glow { box-shadow: var(--shadow-glow); }
+@utility btn-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: 8px; padding: 1rem 2rem; font-weight: 700; letter-spacing: 0;
+  text-transform: uppercase; background: var(--accent); color: var(--accent-foreground);
+  box-shadow: var(--shadow-glow); transition: transform .2s, filter .2s;
+  &:hover { transform: translateY(-2px); filter: brightness(1.08); }
+}
+@utility btn-ghost-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: 9999px; padding: 1rem 2rem; font-weight: 600; border: 1px solid var(--primary);
+  color: var(--foreground); transition: background .2s;
+  &:hover { background: color-mix(in oklab, var(--primary) 15%, transparent); }
+}

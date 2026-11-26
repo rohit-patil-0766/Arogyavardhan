@@ -1,0 +1,1 @@
+CREATE OR REPLACE FUNCTION public.create_booking_profile() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN INSERT INTO public.profiles(id,display_name) VALUES(NEW.id,left(coalesce(NEW.raw_user_meta_data->>'display_name',NEW.raw_user_meta_data->>'full_name',''),100)); RETURN NEW; END $$;

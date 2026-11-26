@@ -1,0 +1,27 @@
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { supabase } from '@/integrations/supabase/client';
+import { lovable } from '@/integrations/lovable';
+import { z } from 'zod';
+import '@lovable.dev/cloud-auth-js/styles.css';
+
+export const Route = createFileRoute('/auth')({ head:()=>({meta:[{title:'Owner sign in — Arogyavardhan appointments'},{name:'description',content:'Sign in securely to manage Arogyavardhan free-call availability.'},{property:'og:title',content:'Owner sign in — Arogyavardhan'},{property:'og:description',content:'Secure owner appointment management.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'},{name:'robots',content:'noindex'}]}), component:OwnerAuth });
+function OwnerAuth() {
+  const navigate = useNavigate();
+  const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [name,setName]=useState('');
+  const [mode,setMode]=useState<'signin'|'signup'|'forgot'>('signin'); const [busy,setBusy]=useState(false); const [message,setMessage]=useState('');
+  return <main className="mx-auto max-w-md px-5 py-16"><h1 className="text-2xl">Arogyavardhan appointments</h1><p className="mt-3 text-muted-foreground">{mode==='signup'?'Create your owner account':mode==='forgot'?'Reset your password':'Owner sign in'}</p>
+    <form className="mt-8 space-y-5" onSubmit={async e=>{e.preventDefault();setMessage('');if(!z.string().email().max(255).safeParse(email).success){setMessage('Enter a valid email address.');return;}setBusy(true);try{if(mode==='forgot'){const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:`${window.location.origin}/reset-password`});if(error)throw error;setMessage('Check your email for a password-reset link.');}else if(mode==='signup'){if(password.length<8){setMessage('Use at least 8 characters for your password.');return;}const {error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:`${window.location.origin}/auth`,data:{display_name:name}}});if(error)throw error;setMessage('Check your email to confirm your account. Owner access must be approved before managing appointments.');}else{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;await navigate({to:'/booking-owner'});}}catch{setMessage(mode==='signin'?'Could not sign in. Check your details and confirm your email.':'Could not complete this request. Please try again.');}finally{setBusy(false);}}}>
+      {mode==='signup' && <div className="space-y-2"><Label htmlFor="owner-name">Display name</Label><Input id="owner-name" value={name} onChange={e=>setName(e.target.value)} maxLength={100}/></div>}
+      <div className="space-y-2"><Label htmlFor="owner-email">Email address</Label><Input id="owner-email" type="email" autoComplete="email" required maxLength={255} value={email} onChange={e=>setEmail(e.target.value)}/></div>
+      {mode!=='forgot' && <div className="space-y-2"><Label htmlFor="owner-password">Password</Label><Input id="owner-password" type="password" required autoComplete={mode==='signin'?'current-password':'new-password'} minLength={mode==='signup'?8:1} maxLength={128} value={password} onChange={e=>setPassword(e.target.value)}/></div>}
+      <Button className="w-full" disabled={busy}>{busy?'Please wait…':mode==='signup'?'Create account':mode==='forgot'?'Send reset link':'Sign in'}</Button>
+    </form>
+    {mode!=='forgot' && <div className="mt-4 space-y-3"><Button variant="outline" className="w-full" onClick={async()=>{const r=await lovable.auth.signInWithOAuth('google',{redirect_uri:`${window.location.origin}/auth`});if(r.error)setMessage('Google sign-in could not start.');else if(!r.redirected)await navigate({to:'/booking-owner'});}}><svg aria-hidden="true" viewBox="0 0 24 24" className="size-[18px]"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>Continue with Google</Button><Button className="lovable-auth-button w-full" onClick={async()=>{const r=await lovable.auth.signInWithOAuth('lovable',{redirect_uri:`${window.location.origin}/auth`});if(r.error)setMessage('Sign-in could not start.');else if(!r.redirected)await navigate({to:'/booking-owner'});}}>Continue with Lovable</Button></div>}
+    {message && <p role="status" className="mt-5 text-sm">{message}</p>}
+    <div className="mt-5 flex flex-wrap gap-2"><Button variant="link" onClick={()=>{setMode(mode==='signin'?'signup':'signin');setMessage('');}}>{mode==='signin'?'Create account':'Back to sign in'}</Button>{mode==='signin' && <Button variant="link" onClick={()=>setMode('forgot')}>Forgot password?</Button>}</div>
+  </main>;
+}
